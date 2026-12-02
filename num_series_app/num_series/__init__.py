@@ -33,4 +33,4 @@ __all__ = [
     "load_series_txt", "load_series_csv", "load_series_auto",
 ]
 
-__version__ = "1.1.0"
+__version__ = "1.3.0"

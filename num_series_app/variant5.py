@@ -30,7 +30,7 @@ def build_series(n: int, seed: int) -> List[int]:
 
 
 def count_categories(data: List[int]) -> dict:
-    """Количество отрицательных / нулевых / положительных значений."""
+    """Количество отрицательных/нулевых/положительных значений."""
     neg = sum(1 for x in data if x < 0)
     zero = sum(1 for x in data if x == 0)
     pos = sum(1 for x in data if x > 0)
@@ -58,7 +58,6 @@ def check_edge_case_k2(data: List[int]) -> None:
     assert sma_deque == expected, "k=2: deque-реализация дала неверное попарное среднее"
     print("  k = 2 : OK — результат равен попарному среднему соседних точек")
 
-
 def main() -> int:
     data = build_series(N, SEED)
 
@@ -66,7 +65,7 @@ def main() -> int:
     print(f"Вариант 5: n={N}, randint(-50, 50), seed={SEED}")
     print("=" * 60)
 
-    # --- 1. Дополнительный показатель ---
+    #1. Дополнительный показатель
     cats = count_categories(data)
     print("Количество значений:")
     print(f"  отрицательных : {cats['neg']}")
@@ -74,7 +73,7 @@ def main() -> int:
     print(f"  положительных : {cats['pos']}")
     print(f"  (сумма = {cats['neg'] + cats['zero'] + cats['pos']})")
 
-    # --- 2. Скользящие средние ---
+    #2. Скользящие средние
     alpha = 0.3
     sma_list = simple_moving_average(data, 10)
     sma_deque = simple_moving_average_deque(data, 10)
@@ -86,12 +85,12 @@ def main() -> int:
     print(f"EMA (alpha={alpha}): len={len(ema)}")
     print(f"  первые 5 значений EMA: {[round(v, 3) for v in ema[:5]]}")
 
-    # --- 3. Краевые случаи ---
+    #3. Краевые случаи
     print("\nКраевые случаи:")
     check_edge_case_k1(data)
     check_edge_case_k2(data)
 
-    # --- 4.  бенчмарк обеих реализаций ---
+    #4.  бенчмарк обеих реализаций
     timings = benchmark_moving_average(data, 10, repeats=1000)
     print("\nБенчмарк SMA (среднее за 1000 повторов):")
     print(f"  list  : {timings['list']:.8f} с")

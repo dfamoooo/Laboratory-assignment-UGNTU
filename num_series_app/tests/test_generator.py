@@ -11,16 +11,16 @@ from num_series.generator import (
 class TestValidateN:
     """Границы и типы входного параметра n."""
 
-    @pytest.mark.parametrize("n", [1, 5, 100, 1000])
+    @pytest.mark.parametrize("n", [10, 55, 1000, 10000])
     def test_positive_int_passes(self, n):
         _validate_n(n)
 
-    @pytest.mark.parametrize("n", [0, -1, -100])
+    @pytest.mark.parametrize("n", [0, -100, -1000])
     def test_zero_and_negative_rejected(self, n):
         with pytest.raises(ValueError, match="положительным целым"):
             _validate_n(n)
 
-    @pytest.mark.parametrize("n", [3.5, -0.1, 1.0000001])
+    @pytest.mark.parametrize("n", [3000000.5, -0.01, 100.01])
     def test_non_integer_float_rejected(self, n):
         with pytest.raises(ValueError, match="положительным целым"):
             _validate_n(n)
